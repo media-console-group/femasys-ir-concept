@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Femasys Inc. (Nasdaq: FEMY) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Femasys (Nasdaq: FEMY) investor relations page. Not affiliated with Femasys Inc.; the official IR site is https://ir.femasys.com/.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Barlow:ital,wght@0,400;0,500;0,600;1,400&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#64558e,#59c2ae" --strategy committed  (committed)
+     accent   #64558e oklch(0.489 0.091 294.9)
+     accent-2 #59c2ae oklch(0.746 0.102 179)
+     measured: white on --accent-ink 7.37:1, --accent-ink on --paper 7.15:1, --text-mid on --tint 5.65:1 */
+  --H: 294.9; --Hn: 294.9;
+  --accent:        oklch(0.78 0.125 294.9); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; derived L0.78 */
+  --accent-lo:     oklch(0.78 0.125 294.9 / 0.14);
+  --accent-lt:     oklch(0.86 0.077 294.9); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.091 294.9); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.083 294.9); /* hover */
+  --accent-2:      oklch(0.746 0.102 179); /* real */
+  --accent-2-lt:   oklch(0.86 0.082 179);
+  --accent-2-ink:  oklch(0.46 0.084 179);
+  --ink:           oklch(0.26 0.010 294.9); /* headings */
+  --deep:          oklch(0.29 0.095 294.9); /* permanently dark band: hand override, the real logo purple's own hue at deck-cover depth (white 12.9:1) */
+  --deep-2:        oklch(0.21 0.070 294.9); /* footer */
+  --brand:         oklch(0.489 0.091 294.9); /* #64558e, the real logo fill: hero field */
+  --pink:          oklch(0.62 0.19 2); /* real site CSS #cc3366 (9x): start of the deck accent stripe, fills only */
+  --paper:         oklch(0.99 0.004 294.9);
+  --card:          oklch(0.996 0.002 294.9);
+  --tint:          oklch(0.965 0.018 294.9); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 294.9); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.009 294.9);
+  --text-mid:      oklch(0.49 0.011 294.9);
+  --line:          oklch(0.30 0.010 294.9 / 0.13);
+  --line-d:        oklch(0.98 0.010 294.9 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.083 294.9 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.010 294.9 / 0.05);
+  --serif:         'Libre Baskerville', Georgia, serif;
+  --sans:          'Barlow', system-ui, sans-serif;
+  --mono:          'Red Hat Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:325px){.nav-tick{display:none}}
+/* mc:layer */
+/* Femasys: centered-spine. Centred heads over full-bleed split photo bands and full-width drawings.
+   Type: Libre Baskerville (display, the site's Baskerville), Barlow (body, the site's DIN), Red Hat Mono. */
+h1,h2,h3{font-weight:400;letter-spacing:-.015em}
+h2{font-size:clamp(1.75rem,3.3vw,2.55rem);line-height:1.14}
+h3{font-size:1.18rem;line-height:1.3}
+body{font-size:17px}
+.small{font-size:.92rem;color:var(--text-mid);margin-top:18px}
+.sec-head.centered{margin-inline:auto;text-align:center;max-width:760px}
+.sec-head.centered p{margin-inline:auto}
+.sec-head.centered .eyebrow{justify-content:center}
+.site-nav .logo img,.site-nav img{height:40px;width:auto}
+
+/* footnotes */
+sup.fn{font-size:.62em;line-height:0;margin-left:1px;vertical-align:super}
+sup.fn a{color:var(--accent-ink);font-family:var(--mono);font-weight:500;padding:0 1px;text-decoration:underline;text-decoration-color:var(--tint-2);text-underline-offset:2px}
+.hero sup.fn a,.sec-dark sup.fn a{color:var(--accent-lt);text-decoration-color:oklch(1 0 0/.3)}
+
+/* ---------- hero: split-stat on the real logo purple ---------- */
+.hero{position:relative;overflow:clip;background-color:var(--brand);color:#fff;padding:clamp(72px,9vw,124px) 0 clamp(56px,7vw,92px)}
+.hero-field{position:absolute;inset:0;pointer-events:none}
+.hf{position:absolute;border-radius:50%;width:70vw;height:70vw;max-width:980px;max-height:980px}
+.hf-a{left:-22vw;top:-30vw}
+.hf-b{right:-26vw;bottom:-40vw}
+.hero-in{position:relative;text-align:center}
+.hero .eyebrow{color:var(--accent-lt);justify-content:center}
+.hero .eyebrow::before{background:var(--accent-2)}
+.hero h1{color:#fff;font-size:clamp(2.3rem,5.4vw,4.35rem);line-height:1.08;max-width:19ch;margin:0 auto}
+.hero .lead{color:oklch(0.95 0.02 294.9);max-width:64ch;margin:24px auto 0}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+.btn-light{background:#fff;color:var(--accent-ink)}
+.btn-light:hover{background:var(--tint)}
+.hero :focus-visible{outline-color:#fff}
+.stat-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:clamp(48px,6vw,72px);padding-top:clamp(36px,4vw,52px);border-top:1px solid oklch(1 0 0/.2)}
+.proofs{display:grid;gap:30px}
+.proofs-l{text-align:right}
+.proofs-r{text-align:left}
+.proofs dt{font-family:var(--serif);font-size:clamp(2rem,3.4vw,2.7rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.proofs dd{margin-top:8px;font-size:.95rem;line-height:1.45;color:oklch(0.93 0.025 294.9)}
+.proofs-l dd{margin-left:auto;max-width:26ch}
+.proofs-r dd{max-width:26ch}
+.stat2x{margin:0;text-align:center}
+.x2{font-family:var(--serif);font-size:clamp(6.4rem,13vw,10.5rem);line-height:.82;color:#fff;letter-spacing:-.05em;margin:0 auto}
+.x2 span{color:var(--accent-2-lt);font-size:.62em;margin-left:.04em;vertical-align:.32em}
+.x2-cap{font-size:.95rem;line-height:1.45;color:oklch(0.95 0.02 294.9);max-width:34ch;margin:14px auto 18px}
+.x2-bars{width:100%;max-width:300px;height:auto;margin:0 auto}
+.x2-base{stroke:oklch(1 0 0/.45);stroke-width:1}
+.x2-a{fill:var(--accent-2)}
+.x2-b{fill:oklch(1 0 0/.42)}
+.x2-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;max-width:300px;margin:10px auto 0;font-family:var(--mono);font-size:.74rem;color:oklch(0.93 0.025 294.9)}
+.x2-legend b{display:block;font-family:var(--serif);font-size:1.2rem;font-weight:400;color:#fff}
+.x2-legend em{grid-column:1/-1;font-style:normal;font-size:.66rem;line-height:1.5;margin-top:8px;opacity:.95}
+@keyframes motif-grow{from{transform:scaleY(0)}}
+.x2-a,.x2-b{transform-box:fill-box;transform-origin:50% 100%}
+.stat2x.in .motif-grow{animation:motif-grow 1.1s var(--ease)}
+.stat2x.in .x2-b{animation-duration:.8s}
+
+/* ---------- full-bleed split (components E10) ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;padding:0;min-height:min(86vh,800px)}
+.split.flip > .half:first-child{order:2}
+.half{position:relative;padding:clamp(56px,7vw,104px) clamp(22px,5vw,72px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.half-in{width:100%;max-width:540px}
+.split:not(.flip) > .half:first-child .half-in,.split.flip > .half:last-child .half-in{margin-left:auto}
+.split:not(.flip) > .half:last-child .half-in,.split.flip > .half:first-child .half-in{margin-right:auto}
+.half.photo{padding:0;margin:0;overflow:hidden;background:var(--deep)}
+.half.photo img{width:100%;height:100%;object-fit:cover;display:block}
+#access .half.photo img{object-position:38% 50%}
+#adoption .half.photo img{object-position:60% 40%}
+#leadership .half.photo img{object-position:70% 40%}
+.half.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 14px;font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;line-height:1.5;color:#fff;background:linear-gradient(to top,oklch(0.18 0.05 294.9/.86),oklch(0.18 0.05 294.9/0))}
+.half h2{margin-bottom:18px}
+
+.ruled{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.ruled li{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.ruled b{font-family:var(--serif);font-weight:400;font-size:1.65rem;color:var(--accent-ink);line-height:1}
+.ruled span{font-size:.98rem;line-height:1.5}
+
+/* ---------- FastTrack signature ---------- */
+.ft-fig{margin:clamp(8px,2vw,20px) 0 0}
+.ft-svg{width:100%;height:auto;overflow:visible}
+.ft-line{fill:none;stroke:url(#ftg);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.ft-tube{fill:none;stroke:var(--tint-2);stroke-width:12;stroke-linecap:round}
+.ft-node{fill:var(--paper);stroke:var(--accent-ink);stroke-width:4}
+.ft-egg{fill:var(--paper);stroke:var(--pink);stroke-width:3}
+.ft-egg-in{fill:var(--pink)}
+.ft-dot{fill:var(--accent-ink);offset-path:path('M40 150 L985 150 C1030 150 1040 104 1072 92');offset-distance:100%;offset-rotate:0deg}
+.ft-stage{font-family:var(--mono);font-size:15px;letter-spacing:.18em;fill:var(--accent-ink);font-weight:500}
+@keyframes motif-draw{from{stroke-dashoffset:1}}
+@keyframes motif-travel{0%{offset-distance:0%}70%,100%{offset-distance:100%}}
+.ft-fig.in .motif-draw{animation:motif-draw 2.2s var(--ease)}
+.ft-fig.in .motif-travel{animation:motif-travel 4.2s ease-in-out 2.2s 3}
+@supports not (offset-path:path('M0 0')){.ft-dot{display:none}}
+.ft-cols{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin-top:10px;text-align:center}
+.ft-cols p{margin-inline:auto;max-width:34ch;font-size:.98rem}
+.ft-cols h3{margin:6px 0 10px}
+.ft-k{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink)}
+
+/* ---------- FemBloc ---------- */
+.fb-grid{display:grid;grid-template-columns:minmax(240px,330px) minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.fb-plate{margin:0;background:var(--card);border-radius:14px;padding:18px 18px 14px;box-shadow:0 18px 40px oklch(0.3 0.06 294.9/.10)}
+.fb-plate img{width:100%;height:auto;border-radius:8px}
+.fb-plate figcaption{font-family:var(--mono);font-size:.66rem;line-height:1.5;color:var(--text-mid);margin-top:10px}
+.fb-steps{list-style:none;display:grid;gap:4px}
+.fb-steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fb-steps li:last-child{border-bottom:none}
+.fb-steps b{font-family:var(--mono);font-weight:500;color:var(--accent-ink);font-size:.9rem;padding-top:3px}
+.fb-k{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px}
+.dated{list-style:none}
+.dated li{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:.96rem;line-height:1.45}
+.dated time{font-family:var(--mono);font-size:.78rem;color:var(--accent-ink);padding-top:2px}
+.sec-dark .dated li{border-top-color:var(--line-d)}
+.sec-dark .dated time{color:var(--accent-lt)}
+.sec-dark .dated b{color:#fff;font-weight:600}
+#adoption .dated{margin-top:26px}
+
+/* ---------- financials ---------- */
+.fin-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,64px);align-items:center}
+.fin-chart{margin:0}
+.fin-cap{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mid);margin-bottom:14px}
+.fin-chart svg{width:100%;height:auto;overflow:visible}
+.fc-base{stroke:var(--text-mid);stroke-width:1}
+.fc-bar{fill:var(--tint-2)}
+.fc-now{fill:var(--accent-ink)}
+.fc-v{font-family:var(--mono);font-size:15px;fill:var(--text)}
+.fc-v-now{fill:var(--accent-ink);font-weight:500}
+.fc-y{font-family:var(--mono);font-size:14px;fill:var(--text-mid)}
+.fin-note{font-size:.82rem;color:var(--text-mid);margin-top:10px}
+.big{font-family:var(--serif);font-size:clamp(3.2rem,6.4vw,5rem);line-height:.95;color:var(--accent-ink);letter-spacing:-.03em}
+.big-l{margin-top:10px;font-size:1rem}
+.fin-q{margin:26px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.fin-q p{font-family:var(--serif);font-style:italic;font-size:1.02rem;line-height:1.6;color:var(--ink)}
+.fin-q cite{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--text-mid)}
+.fin-sec .table-scroll{margin-top:clamp(40px,5vw,60px)}
+table.fin th[scope="row"]{font-weight:600;color:var(--ink)}
+table.fin th.num{text-align:right}
+.tbl-note{font-size:.9rem;color:var(--text-mid);margin-top:14px;max-width:none}
+.tbl-note a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- leadership ---------- */
+.people{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.people li{padding:13px 0;border-bottom:1px solid var(--line)}
+.people b{display:block;font-family:var(--serif);font-weight:400;font-size:1.12rem;color:var(--ink)}
+.people span{font-size:.94rem;color:var(--text-mid)}
+
+/* ---------- investors ---------- */
+.inv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
+.inv-actions{display:grid;gap:12px}
+.act{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;padding:20px 24px;border:1px solid var(--line-d);border-radius:12px;background-color:oklch(1 0 0/.05);transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.act:hover{background-color:oklch(1 0 0/.1);border-color:oklch(1 0 0/.3);transform:translateY(-1px)}
+.act b{color:#fff;font-weight:600;font-size:1.05rem}
+.act span{grid-column:1;font-size:.9rem;color:oklch(0.86 0.03 294.9)}
+.act i{grid-column:2;grid-row:1/3;font-style:normal;font-family:var(--mono);color:var(--accent-lt);transition:transform .2s var(--ease)}
+.act:hover i{transform:translateX(3px)}
+.act-main{background-color:var(--accent-2);border-color:var(--accent-2)}
+.act-main b,.act-main span,.act-main i{color:var(--deep-2)}
+.act-main:hover{background-color:var(--accent-2-lt);border-color:var(--accent-2-lt)}
+.news h3{color:#fff;margin-bottom:8px}
+.contact{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-d);font-size:.95rem}
+.contact span{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-lt);width:100%}
+.contact a{color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+
+/* ---------- footer ---------- */
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-bottom:30px}
+.foot-mark{display:block;height:auto;width:150px}
+.foot-brand{margin:0}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0}
+.footer-links a{color:oklch(0.9 0.02 294.9);text-decoration:underline;text-underline-offset:3px}
+.sources-wrap{max-width:860px;padding-top:24px;border-top:1px solid var(--line-d)}
+.sources-h{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:oklch(0.86 0.03 294.9);margin-bottom:10px}
+.sources{padding-left:1.6em;font-size:.8rem;line-height:1.6;color:oklch(0.8 0.015 294.9)}
+.sources li{margin-bottom:6px;scroll-margin-top:96px}
+.sources a{color:oklch(0.92 0.03 294.9);text-decoration:underline;text-underline-offset:2px}
+.sources li:target{color:#fff}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .stat-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stat2x{grid-column:1/-1;order:-1}
+  .proofs-l{text-align:left}
+  .proofs-l dd{margin-left:0}
+  .fb-grid{grid-template-columns:minmax(220px,300px) minmax(0,1fr)}
+  .fb-record{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr);min-height:0}
+  .split.flip > .half:first-child{order:0}
+  .half.photo{aspect-ratio:3/2;max-height:340px}
+  .half-in{max-width:none;margin:0!important}
+  .fin-grid,.inv-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .ft-stage{display:none}
+  .ft-cols{grid-template-columns:minmax(0,1fr);text-align:left;gap:20px;margin-top:22px}
+  .ft-cols li{border-top:1px solid var(--line);padding-top:16px}
+  .ft-cols p{margin-inline:0}
+  .fb-grid{grid-template-columns:minmax(0,1fr)}
+  .fb-plate{max-width:320px;margin-inline:auto}
+  .stat-row{grid-template-columns:minmax(0,1fr);text-align:center}
+  .proofs-l,.proofs-r{text-align:center}
+  .proofs dd,.proofs-l dd{margin-inline:auto}
+  .ruled li{grid-template-columns:84px 1fr}
+  .ruled b{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){.ft-dot{offset-distance:100%}}
+@media print{.hero{background:#fff!important;color:#000!important}.hero *{color:#000!important}.hero-field{display:none}}
+/* responsive pass 1: duo heads (heading left, intro right) instead of centred intros on wide bands */
+.cta-row{max-width:none}
+.sec-head.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,5vw,80px);align-items:end;max-width:none}
+.sec-head.duo>.eyebrow,.sec-head.duo>h2{grid-column:1}
+.sec-head.duo>h2{margin-bottom:0}
+.sec-head.duo>p:not(.eyebrow){grid-column:2;grid-row:1/-1;align-self:end;margin:0}
+.sec-head.duo::before{grid-column:1}
+.inv-lead .sec-head{margin-bottom:28px}
+.sec-dark .small{color:oklch(0.86 0.03 294.9)}
+table.fin tbody tr:last-child>*{border-bottom:0}
+@media (max-width:900px){.sec-head.duo{grid-template-columns:minmax(0,1fr)}.sec-head.duo>p:not(.eyebrow){grid-column:1;grid-row:auto;margin-top:16px}}
+.sec-head.duo{grid-template-rows:auto auto auto}
+.sec-head.duo::before{grid-row:1}.sec-head.duo>.eyebrow{grid-row:2}.sec-head.duo>h2{grid-row:3}
+.news .sec-head{margin-bottom:30px}
+@media (max-width:900px){.sec-head.duo{grid-template-rows:none}.sec-head.duo::before,.sec-head.duo>.eyebrow,.sec-head.duo>h2{grid-row:auto}}
+.stat-row{align-items:start;margin-top:clamp(36px,4vw,52px)}
+.stat-row .proofs{padding-top:clamp(24px,3vw,44px)}
+@media (max-width:1000px){.stat-row .proofs{padding-top:0}}
+.stat-row{align-items:stretch}
+.stat-row .proofs{padding-top:0;align-content:space-evenly}
+.inv-grid{align-items:stretch}
+.inv-lead,.inv-lead .inv-actions{height:100%}
+.inv-lead .inv-actions{display:grid;grid-auto-rows:1fr}
+@media (max-width:1000px){.stat-row .proofs{align-content:start}.inv-lead .inv-actions{grid-auto-rows:auto}}
+.stat-row .proofs{align-content:space-between}
+.x2-bars{max-width:240px}
+.x2-cap{margin:10px auto 14px}
+.x2-legend{max-width:340px}
+.stat-row .proofs{align-content:center;gap:56px}
+.stat-row{margin-top:28px;padding-top:32px}
+.stat-row .proofs{align-content:start;gap:clamp(40px,6vw,84px);padding-top:12px}
+.stat-row{align-items:stretch}
+.stat-row .proofs{align-content:space-between;padding:12px 0 18px}
+.hero{padding-bottom:clamp(40px,5vw,64px)}
+@media (max-width:1000px){.stat-row .proofs{align-content:start;padding:0}}
+.hero .lead{max-width:74ch}
+@media (min-width:1001px){.proofs-l{text-align:left}.proofs-r{text-align:right}.proofs-r dd{margin-left:auto}}
+@media (min-width:1001px){.stat-row .proofs{align-content:center;gap:44px}.stat-row .proofs dt{font-size:clamp(2.4rem,4vw,3.3rem)}}
+@media (min-width:1001px){.stat-row .proofs{align-content:start;gap:96px;padding-top:14px}}
+@media (max-width:1000px){.inv-grid .news{display:contents}.inv-grid .news>.sec-head{order:-2;margin-bottom:0}.inv-grid .inv-lead{order:-1}}
+/* design pass (impeccable bolder): heading scale + committed accent */
+h2{font-size:clamp(2rem,3.9vw,3.05rem);line-height:1.08;letter-spacing:-.02em}
+.sec-head.duo::before,.sec-head.centered::before{width:112px;height:5px}
+.sec-dark time{color:var(--accent-2-lt)}
+.fin-big,.fin-side .big{letter-spacing:-.025em}
+.sec-head.duo>p:not(.eyebrow){align-self:center}
+.hero .eyebrow,.hero sup.fn a{color:oklch(0.91 0.045 294.9)}
+/* mc:surface */
+/* Femasys surface system (ir-build.md 5a). Derived from the signature: every deck slide carries a short
+   pink-purple-teal accent stripe above its title, and the FastTrack drawing is that stripe run out into a
+   pathway. So each centred head wears the stripe as a tab, the hero closes on the full stripe, and the
+   bands carry a quiet ledger the pathway is drawn across. Polarity: printed dark trim on white stock,
+   BLIND WHITE ledger on tint, negative ledger on dark. */
+:root{
+  --sheet-edge: oklch(0.40 0.083 294.9 / 0.26);
+  --blind:      oklch(1 0 0 / 0.55);
+  --blind-k:    oklch(1 0 0 / 0.9);
+  --sheet-neg:  oklch(0.98 0.01 294.9 / 0.05);
+  --stripe:     linear-gradient(90deg, var(--pink) 0%, var(--brand) 48%, var(--accent-2) 100%);
+}
+/* White stock: head wash on top (fades to transparent, so the trim survives), trim rules 11px inside each edge under it.
+   Text never sits within 22px of an edge (.wrap is 100% - 44px), so the .26 trim never meets a glyph. */
+.sec-white{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to bottom, var(--tint) 0, oklch(0.965 0.018 294.9 / 0) 240px),
+    linear-gradient(var(--sheet-edge), var(--sheet-edge)),
+    linear-gradient(var(--sheet-edge), var(--sheet-edge));
+  background-size:100% 240px, 1px 100%, 1px 100%;
+  background-position:0 0, 11px 0, calc(100% - 11px) 0;
+  background-repeat:no-repeat;
+}
+/* Tint stock: blind WHITE ledger, 19px minor / 95px major; white only raises text contrast here. */
+.sec-tint{
+  background-color:var(--tint);
+  background-image:
+    repeating-linear-gradient(to bottom, var(--blind-k) 0 1px, transparent 1px 95px),
+    repeating-linear-gradient(to bottom, var(--blind) 0 1px, transparent 1px 19px);
+}
+.split.sec-tint > .half.photo{background-image:none}
+/* Dark stock: the same ledger in negative, plus a brand-hue lift at the head of the band. */
+.sec-dark{
+  background-color:var(--deep);
+  background-image:
+    radial-gradient(120% 70% at 50% 0%, oklch(0.40 0.11 294.9 / 0.55), oklch(0.40 0.11 294.9 / 0) 70%),
+    repeating-linear-gradient(to bottom, var(--sheet-neg) 0 1px, transparent 1px 19px);
+}
+/* Hero: the real logo purple deepening toward the band below, two drifting brand-hue fields (the motif), the stripe as its foot. */
+.hero{
+  background-image:
+    linear-gradient(90deg, var(--pink), var(--brand) 48%, var(--accent-2)),
+    linear-gradient(170deg, var(--brand) 0%, oklch(0.40 0.095 294.9) 62%, var(--deep) 100%);
+  background-size:100% 4px, 100% 100%;
+  background-position:0 100%, 0 0;
+  background-repeat:no-repeat;
+}
+.hf-a{background:radial-gradient(closest-side, oklch(0.62 0.15 300 / 0.42), oklch(0.62 0.15 300 / 0))}
+.hf-b{background:radial-gradient(closest-side, oklch(0.62 0.102 179 / 0.20), oklch(0.62 0.102 179 / 0))}
+@keyframes motif-drift-a{50%{transform:translate(6vw,4vw)}}
+@keyframes motif-drift-b{50%{transform:translate(-5vw,-3vw)}}
+.hf-a.motif-drift{animation:motif-drift-a 26s ease-in-out infinite}
+.hf-b.motif-drift{animation:motif-drift-b 32s ease-in-out infinite}
+#hero-motif.paused .motif-drift{animation-play-state:paused}
+/* The deck's title stripe, as a tab over every centred head. */
+.sec-head.centered::before,.sec-head.duo::before{content:"";display:block;width:72px;height:4px;border-radius:2px;margin:0 auto 22px;background-image:var(--stripe)}
+.sec-head.duo::before{margin:0 0 22px}
+.split .half-in > .eyebrow:first-child::after{content:"";display:none}
+.table-scroll{background:var(--card)}
+@media print{.sec-white,.sec-tint,.sec-dark,.hero{background-image:none}.sec-dark,.sec-dark *{background-color:#fff!important;color:#000!important}}
+@media (forced-colors:active){
+  /* background-image is dropped: bands fall back to their solid background-color and system text colours; the stripe tab disappears, headings remain. */
+  .sec-head.centered::before,.sec-head.duo::before{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Femasys Inc. Official investor relations: <a href="https://ir.femasys.com/" target="_blank" rel="noopener">ir.femasys.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo-color.svg" alt="Femasys" width="150" height="47"></span><span class="nav-tick">Nasdaq: FEMY</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#fasttrack">Fertility</a></li>
+        <li><a href="#fembloc">FemBloc</a></li>
+        <li><a href="#financials">Financials</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001339005&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://ir.femasys.com/events-and-presentations/default.aspx?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=femasys-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="hero" aria-labelledby="hero-h">
+  <div class="hero-field" id="hero-motif" aria-hidden="true"><span class="hf hf-a motif-drift"></span><span class="hf hf-b motif-drift"></span></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow reveal">Nasdaq: FEMY &middot; Suwanee, Georgia</p>
+    <h1 id="hero-h" class="reveal" style="--d:.06s">Fertility care and permanent birth control, in the OB/GYN office.</h1>
+    <p class="lead reveal" style="--d:.12s">Femasys builds in-office solutions so OB/GYNs can deliver complete reproductive care without a referral<sup class="fn"><a href="#fn-24">24</a></sup>: the FemaSeed&reg; fertility portfolio, launched to OB/GYNs in May 2026, and FemBloc&reg; non-surgical permanent birth control, approved in Europe and now in its U.S. pivotal trial.</p>
+    <p class="cta-row reveal" style="--d:.18s">
+      <a class="btn btn-light" href="https://ir.femasys.com/events-and-presentations/default.aspx?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=femasys-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-ghost-light" href="https://ir.femasys.com/news/news-details/2026/Femasys-Announces-Financial-Results-for-Quarter-Ended-September-30-2026-and-Provides-Corporate-Update/default.aspx?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=femasys-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">Explore Quarterly Results</a>
+    </p>
+    <div class="stat-row">
+      <dl class="proofs proofs-l reveal" style="--d:.24s">
+        <div><dt>$2.29M</dt><dd>sales in 2025, up 40.8% from 2024<sup class="fn"><a href="#fn-3">3</a></sup></dd></div>
+        <div><dt>$23.9M</dt><dd>cash and cash equivalents, Sep 30, 2026<sup class="fn"><a href="#fn-2">2</a></sup></dd></div>
+      </dl>
+      <figure class="stat2x reveal" style="--d:.12s">
+        <p class="x2" aria-hidden="true">2<span>&times;</span></p>
+        <p class="x2-cap">more than double the pregnancy rate of traditional IUI: FemaSeed intratubal insemination in couples with low male sperm count<sup class="fn"><a href="#fn-5">5</a></sup><sup class="fn"><a href="#fn-6">6</a></sup></p>
+        <svg class="x2-bars" data-viz viewBox="0 0 300 130" role="img" aria-label="Pregnancy rate per cycle: FemaSeed 17.5 percent, historical IUI 6.7 percent">
+          <line x1="0" y1="118.5" x2="300" y2="118.5" class="x2-base"/>
+          <rect class="x2-a motif-grow" x="40" y="18" width="92" height="100" rx="3"/>
+          <rect class="x2-b motif-grow" x="168" y="79.7" width="92" height="38.3" rx="3"/>
+        </svg>
+        <figcaption class="x2-legend"><span><b>17.5%</b> FemaSeed</span><span><b>6.7%</b> IUI, historical</span><em>Pregnancy rate per cycle; FemaSeed trial (Liu et al., 2024) against a published IUI review (Duran et al., 2002), as shown in the company&rsquo;s May 2026 presentation.</em></figcaption>
+      </figure>
+      <dl class="proofs proofs-r reveal" style="--d:.3s">
+        <div><dt>12</dt><dd>U.S. sites enrolling in the FemBloc FINALE pivotal trial, Oct 14, 2026<sup class="fn"><a href="#fn-17">17</a></sup></dd></div>
+        <div><dt>$30M</dt><dd>private placement led by Nantahala Capital, closed Aug 10, 2026<sup class="fn"><a href="#fn-19">19</a></sup></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="access" class="split sec-tint" aria-labelledby="access-h">
+  <figure class="half photo">
+    <img src="img/obgyn-consult.jpg" width="1535" height="1024" loading="lazy" alt="An OB/GYN in a white coat talks with a patient across a desk in a consultation room">
+    <figcaption>Image: femasys.com</figcaption>
+  </figure>
+  <div class="half"><div class="half-in">
+    <p class="eyebrow reveal">The access gap</p>
+    <h2 id="access-h" class="reveal" style="--d:.06s">Fertility care, earlier, with the physician women already see.</h2>
+    <p class="reveal" style="--d:.1s">An estimated 10 million women in the United States experience infertility, yet fewer than 1% receive care at specialized fertility centers<sup class="fn"><a href="#fn-8">8</a></sup>. U.S. fertility rates fell to another record low in 2025<sup class="fn"><a href="#fn-5">5</a></sup>. Femasys moves first-line treatment to the OB/GYN office, before referral to a specialist.</p>
+    <ul class="ruled reveal" style="--d:.14s">
+      <li><b>40,000+</b><span>OB/GYNs accessible to patients, against fewer than 2,000 infertility specialists nationwide<sup class="fn"><a href="#fn-7">7</a></sup></span></li>
+      <li><b>~100K</b><span>receive an IVF transfer cycle, against ~10M women with infertility (CDC figures in the company&rsquo;s presentation)<sup class="fn"><a href="#fn-5">5</a></sup></span></li>
+      <li><b>~70%</b><span>of states have limited or no fertility coverage, so in-office treatment is an established cash-pay service<sup class="fn"><a href="#fn-5">5</a></sup></span></li>
+    </ul>
+  </div></div>
+</section>
+
+<section id="fasttrack" class="sec-white ft" aria-labelledby="ft-h">
+  <div class="wrap">
+    <div class="sec-head duo">
+      <p class="eyebrow reveal">Femasys Fertility FastTrack&trade;</p>
+      <h2 id="ft-h" class="reveal" style="--d:.06s">From diagnosis to treatment, in the OB/GYN office.</h2>
+      <p class="reveal" style="--d:.1s">The portfolio connects diagnosis to treatment in a streamlined pathway in the OB/GYN office<sup class="fn"><a href="#fn-5">5</a></sup>. FemaSeed Complete combines FemaSeed intratubal insemination with FemSperm&reg; sperm preparation, so a practice can perform first-line insemination entirely in-house<sup class="fn"><a href="#fn-7">7</a></sup>.</p>
+    </div>
+    <figure class="ft-fig reveal" aria-labelledby="ft-cap">
+      <svg class="ft-svg" viewBox="0 36 1140 136" aria-hidden="true">
+        <defs>
+          <linearGradient id="ftg" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#cc3366"/>
+            <stop offset=".45" stop-color="#64558e"/>
+            <stop offset="1" stop-color="#2f9c8b"/>
+          </linearGradient>
+        </defs>
+        <path class="ft-tube" d="M985 150 C1030 150 1040 104 1072 92 C1092 84 1108 88 1118 76 M1072 92 C1094 96 1110 110 1126 104 M1072 92 C1088 72 1096 58 1112 54"/>
+        <path id="ft-path" class="ft-line motif-draw" pathLength="1" d="M40 150 L985 150 C1030 150 1040 104 1072 92"/>
+        <circle class="ft-node" cx="190" cy="150" r="11"/>
+        <circle class="ft-node" cx="570" cy="150" r="11"/>
+        <circle class="ft-node" cx="950" cy="150" r="11"/>
+        <circle class="ft-egg" cx="1072" cy="92" r="15"/>
+        <circle class="ft-egg-in" cx="1072" cy="92" r="6"/>
+        <circle class="ft-dot motif-travel" r="6"/>
+      </svg>
+      <figcaption id="ft-cap" class="sr-only">The Femasys Fertility FastTrack: diagnose with FemVue and SpermVue, prepare with FemSperm, treat with FemaSeed, which delivers sperm into the fallopian tube where conception occurs.</figcaption>
+    </figure>
+    <ol class="ft-cols">
+      <li class="reveal"><p class="ft-k">Diagnose</p><h3>FemVue&reg; for her, SpermVue&trade; for him</h3><p>FemVue uses ultrasound to assess fallopian tube patency; SpermVue is an at-home male fertility screen<sup class="fn"><a href="#fn-11">11</a></sup>. The next-generation FemVue Controlled device received FDA 510(k) clearance, announced Dec 18, 2025<sup class="fn"><a href="#fn-23">23</a></sup>.</p></li>
+      <li class="reveal" style="--d:.08s"><p class="ft-k">Prepare</p><h3>FemSperm&reg;</h3><p>In-office sperm collection and preparation that fits into existing workflows, with no lab required<sup class="fn"><a href="#fn-5">5</a></sup>. It supported the first revenue-generating commercial use of the portfolio in the OB/GYN setting, announced May 5, 2026<sup class="fn"><a href="#fn-8">8</a></sup>.</p></li>
+      <li class="reveal" style="--d:.16s"><p class="ft-k">Treat</p><h3>FemaSeed&reg; intratubal insemination</h3><p>FemaSeed places sperm directly into the fallopian tube, where conception occurs<sup class="fn"><a href="#fn-4">4</a></sup>. In its pivotal trial in couples with low male sperm count, 26.3% of women became pregnant<sup class="fn"><a href="#fn-5">5</a></sup>. The AMA CPT Editorial Panel approved a dedicated Category III CPT code, expected to take effect Jan 1, 2027<sup class="fn"><a href="#fn-6">6</a></sup>.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="adoption" class="split flip sec-dark" aria-labelledby="ad-h">
+  <figure class="half photo">
+    <img src="img/couple.jpg" width="1600" height="1067" loading="lazy" alt="A couple sitting together on a sofa in a bright living room, smiling">
+    <figcaption>Image: femasys.com</figcaption>
+  </figure>
+  <div class="half"><div class="half-in">
+    <p class="eyebrow reveal">Adoption since the May 2026 launch</p>
+    <h2 id="ad-h" class="reveal" style="--d:.06s">Health systems and practices are bringing FemaSeed in.</h2>
+    <p class="reveal" style="--d:.1s">Femasys launched its OB/GYN commercial initiative at the ACOG Annual Clinical &amp; Scientific Meeting on May 1, 2026<sup class="fn"><a href="#fn-9">9</a></sup>, and has since signed health-system, practice, financing and pharmacy partners.</p>
+    <ol class="dated reveal" style="--d:.14s">
+      <li><time datetime="2026-08-26">Aug 26</time><span><b>UNC Health</b> partners to introduce FemVue, SpermVue and FemaSeed Complete across its OB/GYN practice locations<sup class="fn"><a href="#fn-9">9</a></sup></span></li>
+      <li><time datetime="2026-09-09">Sep 9</time><span><b>CapexMD</b>, a fertility financing specialist for more than 17 years, adds dedicated patient financing<sup class="fn"><a href="#fn-10">10</a></sup></span></li>
+      <li><time datetime="2026-09-15">Sep 15</time><span><b>Minnesota Women&rsquo;s Care</b> will implement the portfolio across its four OB/GYN practice locations<sup class="fn"><a href="#fn-11">11</a></sup></span></li>
+      <li><time datetime="2026-10-20">Oct 20</time><span><b>SandsRx Pharmacy</b>, the first in a planned network of specialty pharmacy partners<sup class="fn"><a href="#fn-12">12</a></sup></span></li>
+    </ol>
+    <p class="small reveal" style="--d:.18s">Earlier in 2026: Refuah Health Center in community-based care, OR Consulting in Switzerland<sup class="fn"><a href="#fn-3">3</a></sup>, and AMI Technologies in Israel<sup class="fn"><a href="#fn-13">13</a></sup>.</p>
+  </div></div>
+</section>
+
+<section id="fembloc" class="sec-tint fb" aria-labelledby="fb-h">
+  <div class="wrap">
+    <div class="sec-head duo">
+      <p class="eyebrow reveal">FemBloc&reg; permanent birth control</p>
+      <h2 id="fb-h" class="reveal" style="--d:.06s">A non-surgical option for permanent birth control.</h2>
+      <p class="reveal" style="--d:.1s">Today only surgery remains an option, and about 1.2 million U.S. women elect surgical sterilization every year<sup class="fn"><a href="#fn-5">5</a></sup>. FemBloc combines a patented delivery system with a separately patented blended polymer and requires no anesthesia, incisions or recovery time<sup class="fn"><a href="#fn-17">17</a></sup>.</p>
+    </div>
+    <div class="fb-grid">
+      <figure class="fb-plate reveal">
+        <img src="img/fembloc-anatomy.jpg" width="328" height="376" loading="lazy" alt="Medical illustration of the uterus with the FemBloc delivery system, a balloon positioned at each fallopian tube opening">
+        <figcaption>FemBloc delivery system. Illustration from the company&rsquo;s May 2026 presentation.</figcaption>
+      </figure>
+      <ol class="fb-steps reveal" style="--d:.08s">
+        <li><b>01</b><span>Balloons are positioned at each fallopian tube opening.</span></li>
+        <li><b>02</b><span>The blended polymer is delivered as a liquid through catheters.</span></li>
+        <li><b>03</b><span>The polymer solidifies and the delivery system is removed.</span></li>
+        <li><b>04</b><span>The polymer degrades, leaving the patient&rsquo;s own scar tissue to block the tubes: no implant and no hormones<sup class="fn"><a href="#fn-5">5</a></sup>.</span></li>
+      </ol>
+      <div class="fb-record reveal" style="--d:.14s">
+        <p class="fb-k">Regulatory and clinical record</p>
+        <ol class="dated light">
+          <li><time datetime="2025-06">2025</time><span>Full regulatory approval in Europe (Jun), the UK (Aug) and New Zealand (Sep)<sup class="fn"><a href="#fn-25">25</a></sup></span></li>
+          <li><time datetime="2026-02-26">Feb 2026</time><span>MDSAP certification<sup class="fn"><a href="#fn-18">18</a></sup></span></li>
+          <li><time datetime="2026-03-10">Mar 2026</time><span>FINALE pivotal trial enrollment begins (Part B, n=523)<sup class="fn"><a href="#fn-14">14</a></sup><sup class="fn"><a href="#fn-5">5</a></sup></span></li>
+          <li><time datetime="2026-08-12">Aug 2026</time><span>First issued blended polymer patents; FDA approves the modular PMA approach<sup class="fn"><a href="#fn-16">16</a></sup><sup class="fn"><a href="#fn-15">15</a></sup></span></li>
+          <li><time datetime="2026-10-14">Oct 2026</time><span>Enrolling sites doubled to twelve, including Stanford and Columbia<sup class="fn"><a href="#fn-17">17</a></sup></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="financials" class="sec-white fin-sec" aria-labelledby="fin-h">
+  <div class="wrap">
+    <div class="sec-head duo">
+      <p class="eyebrow reveal">Financials</p>
+      <h2 id="fin-h" class="reveal" style="--d:.06s">Sales up 40.8% in 2025, with a $30 million raise behind the U.S. launch.</h2>
+      <p class="reveal" style="--d:.1s">2025 sales rose to $2.29M from $1.63M, primarily on FemBloc sales<sup class="fn"><a href="#fn-3">3</a></sup>. The $30 million private placement that closed in August 2026 funds the U.S. commercial team for the fertility portfolio and the FemBloc pivotal trial<sup class="fn"><a href="#fn-1">1</a></sup>.</p>
+    </div>
+    <div class="fin-grid">
+      <figure class="fin-chart reveal">
+        <figcaption class="fin-cap">Sales by fiscal year, as filed</figcaption>
+        <svg data-viz viewBox="0 0 520 250" role="img" aria-label="Sales by fiscal year: 2021 $1.18 million, 2022 $1.21 million, 2023 $1.07 million, 2024 $1.63 million, 2025 $2.29 million">
+          <line class="fc-base" x1="0" y1="220.5" x2="520" y2="220.5"/>
+          <rect class="fc-bar" x="20" y="121.7" width="64" height="98.3" rx="2"/>
+          <rect class="fc-bar" x="122" y="119.5" width="64" height="100.5" rx="2"/>
+          <rect class="fc-bar" x="224" y="130.7" width="64" height="89.3" rx="2"/>
+          <rect class="fc-bar" x="326" y="84.2" width="64" height="135.8" rx="2"/>
+          <rect class="fc-bar fc-now" x="428" y="28.9" width="64" height="191.1" rx="2"/>
+          <text class="fc-v" x="52" y="111" text-anchor="middle">$1.18M</text>
+          <text class="fc-v" x="154" y="109" text-anchor="middle">$1.21M</text>
+          <text class="fc-v" x="256" y="120" text-anchor="middle">$1.07M</text>
+          <text class="fc-v" x="358" y="74" text-anchor="middle">$1.63M</text>
+          <text class="fc-v fc-v-now" x="460" y="19" text-anchor="middle">$2.29M</text>
+          <text class="fc-y" x="52" y="242" text-anchor="middle">2021</text>
+          <text class="fc-y" x="154" y="242" text-anchor="middle">2022</text>
+          <text class="fc-y" x="256" y="242" text-anchor="middle">2023</text>
+          <text class="fc-y" x="358" y="242" text-anchor="middle">2024</text>
+          <text class="fc-y" x="460" y="242" text-anchor="middle">2025</text>
+        </svg>
+        <p class="fin-note">Fiscal years ended Dec 31, from each year&rsquo;s Form 10-K<sup class="fn"><a href="#fn-4">4</a></sup>.</p>
+      </figure>
+      <div class="fin-side reveal" style="--d:.08s">
+        <p class="big">$23.9M</p>
+        <p class="big-l">cash and cash equivalents at Sep 30, 2026<sup class="fn"><a href="#fn-2">2</a></sup></p>
+        <blockquote class="fin-q"><p>&ldquo;Based on our current operating plan, we believe that our current cash and cash equivalents as of September 30, 2026, together with anticipated revenues from product sales, will be sufficient to fund our operations, including the FemBloc clinical trial, for at least twelve months from the date these financial statements are issued.&rdquo;</p><cite>Form 10-Q, quarter ended Sep 30, 2026<sup class="fn"><a href="#fn-2">2</a></sup></cite></blockquote>
+        <p class="small">Led by new institutional investor Nantahala Capital, with healthcare-focused funds including Rosalind Advisors and members of management<sup class="fn"><a href="#fn-19">19</a></sup>.</p>
+      </div>
+    </div>
+    <div class="table-scroll reveal">
+      <table class="fin">
+        <caption>2026 results, as reported (U.S. dollars)<sup class="fn"><a href="#fn-1">1</a></sup></caption>
+        <thead><tr><th scope="col">Line</th><th scope="col" class="num">Q3 2026</th><th scope="col" class="num">Q3 2025</th><th scope="col" class="num">9M 2026</th><th scope="col" class="num">9M 2025</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">U.S. sales</th><td class="num">$347,039</td><td class="num">$336,594</td><td class="num">$1,038,997</td><td class="num">$1,015,168</td></tr>
+          <tr><th scope="row">Total sales</th><td class="num">$404,597</td><td class="num">$729,394</td><td class="num">$1,161,313</td><td class="num">$1,479,926</td></tr>
+          <tr><th scope="row">Net loss</th><td class="num">($4,564,815)</td><td class="num">($4,194,821)</td><td class="num">($8,187,810)</td><td class="num">($14,677,582)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note reveal">U.S. sales rose in both periods. Total sales reflect the timing of international FemBloc orders: distributors order in bulk and are using existing inventory to support FemBloc post-market studies, with reorders expected after those studies are completed<sup class="fn"><a href="#fn-1">1</a></sup>. Full statements are in the <a href="https://www.sec.gov/Archives/edgar/data/1339005/000114036126043797/0001140361-26-043797-index.htm" target="_blank" rel="noopener">Form 10-Q filing</a>.</p>
+  </div>
+</section>
+
+<section id="leadership" class="split sec-tint" aria-labelledby="ld-h">
+  <figure class="half photo">
+    <img src="img/lab.jpg" width="1920" height="1074" loading="lazy" alt="A technician in a cleanroom gown and gloves works at a laboratory bench under a magnifier lamp">
+    <figcaption>Image: femasys.com</figcaption>
+  </figure>
+  <div class="half"><div class="half-in">
+    <p class="eyebrow reveal">Leadership</p>
+    <h2 id="ld-h" class="reveal" style="--d:.06s">A woman-founded company that makes its own products.</h2>
+    <p class="reveal" style="--d:.1s">Femasys is woman-founded and led, with an internally created portfolio of approximately 244 issued patents globally<sup class="fn"><a href="#fn-2">2</a></sup> and in-house chemistry, manufacturing and controls and device manufacturing<sup class="fn"><a href="#fn-4">4</a></sup>.</p>
+    <ul class="people reveal" style="--d:.14s">
+      <li><b>Kathy Lee-Sepsick</b><span>Founder &amp; Chief Executive Officer; earlier Terumo Medical, Novoste<sup class="fn"><a href="#fn-5">5</a></sup></span></li>
+      <li><b>Dov Elefant</b><span>Chief Financial Officer; earlier Cellectar Biosciences, Akari Therapeutics<sup class="fn"><a href="#fn-5">5</a></sup></span></li>
+      <li><b>John Canning</b><span>Chief Operating Officer since Mar 2026; earlier COO of Terumo Aortic<sup class="fn"><a href="#fn-22">22</a></sup></span></li>
+      <li><b>James Liu, MD</b><span>Chief Medical Officer; former Chair of Reproductive Biology at Case Western<sup class="fn"><a href="#fn-5">5</a></sup></span></li>
+      <li><b>Karen Zaderej</b><span>Director since Dec 2026; CEO of Axogen from 2010 to 2024<sup class="fn"><a href="#fn-20">20</a></sup></span></li>
+      <li><b>John Moorhead</b><span>Director since Oct 2026; former CMO of Seventh Generation<sup class="fn"><a href="#fn-21">21</a></sup></span></li>
+    </ul>
+  </div></div>
+</section>
+
+<section id="investors" class="sec-dark inv" aria-labelledby="inv-h">
+  <div class="wrap">
+    <div class="inv-grid">
+      <div class="inv-lead">
+      <nav class="inv-actions reveal" aria-label="Investor resources">
+        <a class="act act-main" href="https://ir.femasys.com/events-and-presentations/default.aspx?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=femasys-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><b>View Investor Presentation</b><span>Corporate presentations on ir.femasys.com</span><i aria-hidden="true">&rarr;</i></a>
+        <a class="act" href="https://ir.femasys.com/news/news-details/2026/Femasys-Announces-Financial-Results-for-Quarter-Ended-September-30-2026-and-Provides-Corporate-Update/default.aspx?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=femasys-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><b>Explore Quarterly Results</b><span>Third quarter 2026 results and corporate update</span><i aria-hidden="true">&rarr;</i></a>
+        <a class="act" href="https://ir.femasys.com/financials/sec-filings/default.aspx?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=femasys-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><b>SEC filings</b><span>10-K, 10-Q and 8-K filings on ir.femasys.com</span><i aria-hidden="true">&rarr;</i></a>
+        <a class="act" href="https://ir.femasys.com/resources/investor-email-alerts/default.aspx?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=femasys-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><b>Sign up for investor alerts</b><span>The company&rsquo;s own email alert service</span><i aria-hidden="true">&rarr;</i></a>
+      </nav>
+      </div>
+      <div class="news reveal" style="--d:.08s">
+        <div class="sec-head">
+          <p class="eyebrow">Investors</p>
+          <h2 id="inv-h">Follow Femasys through its own channels.</h2>
+        </div>
+        <h3>Recent releases</h3>
+        <ol class="dated">
+          <li><time datetime="2026-12-09">Dec 9, 2026</time><span>Femasys Appoints Karen Zaderej to Board of Directors<sup class="fn"><a href="#fn-20">20</a></sup></span></li>
+          <li><time datetime="2026-11-13">Nov 13, 2026</time><span>Financial Results for Quarter Ended September 30, 2026<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+          <li><time datetime="2026-10-14">Oct 14, 2026</time><span>Femasys Doubles Enrolling Sites in FemBloc FINALE Pivotal Trial<sup class="fn"><a href="#fn-17">17</a></sup></span></li>
+          <li><time datetime="2026-09-15">Sep 15, 2026</time><span>Adoption of FemaSeed Fertility Portfolio by Minnesota Women&rsquo;s Care<sup class="fn"><a href="#fn-11">11</a></sup></span></li>
+          <li><time datetime="2026-08-19">Aug 19, 2026</time><span>FDA Approval of Modular PMA Submission Approach for FemBloc<sup class="fn"><a href="#fn-15">15</a></sup></span></li>
+        </ol>
+        <p class="contact"><span>Investor relations</span><a href="mailto:ir@femasys.com">ir@femasys.com</a><a href="tel:+18773362562">1 (877) 336-2562</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <p class="foot-brand"><img class="foot-mark" src="img/logo-white.svg" width="150" height="45" alt="Femasys"></p>
+  <p class="footer-links"><a href="https://ir.femasys.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=femasys-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001339005&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://ir.femasys.com/resources/investor-email-alerts/default.aspx?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=femasys-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Email alerts</a><a href="https://femasys.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=femasys-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">femasys.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://www.sec.gov/Archives/edgar/data/1339005/000114036126043791/ef20085601_ex99-1.htm" target="_blank" rel="noopener">&ldquo;Femasys Announces Financial Results for Quarter Ended September 30, 2026 and Provides Corporate Update&rdquo;</a>, press release, Nov 13, 2026 (Exhibit 99.1 to Form 8-K): Q3 and nine-month sales and net loss, use of the private placement proceeds, international order timing</li>
+  <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/1339005/000114036126043797/0001140361-26-043797-index.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026</a>, filed Nov 13, 2026: cash and cash equivalents, funding requirements, issued patents</li>
+  <li id="fn-3"><a href="https://www.sec.gov/Archives/edgar/data/1339005/000114036126012346/ef20069346_ex99-1.htm" target="_blank" rel="noopener">&ldquo;Femasys Announces Financial Results for Year Ended December 31, 2025 and Provides Corporate Update&rdquo;</a>, press release, Mar 31, 2026 (Exhibit 99.1 to Form 8-K): 2025 sales up 40.8%, Refuah Health Center and OR Consulting partnerships</li>
+  <li id="fn-4"><a href="https://www.sec.gov/Archives/edgar/data/1339005/000114036126012375/femy-20251231.htm" target="_blank" rel="noopener">Form 10-K for the year ended December 31, 2025</a>, filed Mar 31, 2026, with prior years&rsquo; Forms 10-K: annual sales, issued patents, in-house manufacturing</li>
+  <li id="fn-5"><a href="https://www.sec.gov/Archives/edgar/data/1339005/000114036126021081/ef20073379_ex99-1.htm" target="_blank" rel="noopener">Femasys corporate presentation, May 2026</a> (Exhibit 99.1 to Form 8-K filed May 13, 2026): FemaSeed trial results (Liu et al., 2024) and historical IUI rate (Duran et al., 2002), CDC and NCHS population figures, state coverage (Resolve.org), FastTrack, FemBloc mechanism, FINALE design, leadership</li>
+  <li id="fn-6"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Receives-AMA-CPT-Editorial-Panel-Approval-for-New-Category-III-CPT-Code-for-FemaSeed-Intratubal-Insemination/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Receives AMA CPT Editorial Panel Approval for New Category III CPT Code for FemaSeed Intratubal Insemination&rdquo;</a>, press release, Feb 23, 2026</li>
+  <li id="fn-7"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Launches-FemaSeed-Complete-for-OBGYNs-at-ACOG-2026/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Launches FemaSeed&reg; Complete for OB/GYNs at ACOG 2026&rdquo;</a>, press release, Apr 22, 2026</li>
+  <li id="fn-8"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Enables-OBGYNs-to-Deliver-First-Line-Fertility-Treatment-with-Initial-Commercial-Use-of-FemaSeed-Complete/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Enables OB/GYNs to Deliver First-Line Fertility Treatment with Initial Commercial Use of FemaSeed&reg; Complete&rdquo;</a>, press release, May 5, 2026</li>
+  <li id="fn-9"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Partners-with-UNC-Health-to-Introduce-Its-FemaSeed-Fertility-Portfolio-Across-Statewide-OBGYN-Care-Locations/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Partners with UNC Health to Introduce Its FemaSeed&reg; Fertility Portfolio Across Statewide OB/GYN Care Locations&rdquo;</a>, press release, Aug 26, 2026</li>
+  <li id="fn-10"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Partners-with-CapexMD-to-Expand-Patient-Access-to-FemaSeed-Fertility-Portfolio/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Partners with CapexMD to Expand Patient Access to FemaSeed&reg; Fertility Portfolio&rdquo;</a>, press release, Sep 9, 2026</li>
+  <li id="fn-11"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Advances-OBGYN-Expansion-with-Adoption-of-FemaSeed-Fertility-Portfolio-by-Minnesota-Womens-Care/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Advances OB/GYN Expansion with Adoption of FemaSeed&reg; Fertility Portfolio by Minnesota Women&rsquo;s Care&rdquo;</a>, press release, Sep 15, 2026</li>
+  <li id="fn-12"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Partners-with-SandsRx-Pharmacy-to-Support-FemaSeed-Fertility-Portfolio-Launch-to-OBGYNs/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Partners with SandsRx Pharmacy to Support FemaSeed&reg; Fertility Portfolio Launch to OB/GYNs&rdquo;</a>, press release, Oct 20, 2026</li>
+  <li id="fn-13"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Drives-International-Growth-with-Israeli-Market-Entry-for-Fertility-Portfolio/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Drives International Growth with Israeli Market Entry for Fertility Portfolio&rdquo;</a>, press release, Apr 16, 2026</li>
+  <li id="fn-14"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Advances-FemBloc-Toward-U-S--Approval-with-Initiation-of-Pivotal-Trial-Enrollment/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Advances FemBloc Toward U.S. Approval with Initiation of Pivotal Trial Enrollment&rdquo;</a>, press release, Mar 10, 2026</li>
+  <li id="fn-15"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Announces-FDA-Approval-of-Modular-PMA-Submission-Approach-for-FemBloc/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Announces FDA Approval of Modular PMA Submission Approach for FemBloc&reg;&rdquo;</a>, press release, Aug 19, 2026</li>
+  <li id="fn-16"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Strengthens-and-Extends-Global-Patent-Protection-for-FemBloc-with-First-Issued-Blended-Polymer-Patents/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Strengthens and Extends Global Patent Protection for FemBloc&reg; with First Issued Blended Polymer Patents&rdquo;</a>, press release, Aug 12, 2026</li>
+  <li id="fn-17"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Doubles-Enrolling-Sites-in-FemBloc-FINALE-Pivotal-Trial-for-Non-Surgical-Permanent-Birth-Control/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Doubles Enrolling Sites in FemBloc FINALE Pivotal Trial for Non-Surgical Permanent Birth Control&rdquo;</a>, press release, Oct 14, 2026</li>
+  <li id="fn-18"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Announces-FemBloc-Permanent-Birth-Control-Has-Achieved-MDSAP-Certification-Advancing-Global-Market-Access/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Announces FemBloc&reg; Permanent Birth Control Has Achieved MDSAP Certification, Advancing Global Market Access&rdquo;</a>, press release, Feb 26, 2026</li>
+  <li id="fn-19"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Secures-30-Million-Private-Placement-with-Potential-Proceeds-of-Up-to-90-Million/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Secures $30 Million Private Placement, with Potential Proceeds of Up to $90 Million&rdquo;</a>, press release, Aug 7, 2026, and <a href="https://www.sec.gov/Archives/edgar/data/1339005/000114036126032247/ef20079916_8k.htm" target="_blank" rel="noopener">Form 8-K filed Aug 11, 2026</a>: investors, closing on Aug 10, 2026</li>
+  <li id="fn-20"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Appoints-Karen-Zaderej-to-Board-of-Directors/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Appoints Karen Zaderej to Board of Directors&rdquo;</a>, press release, Dec 9, 2026</li>
+  <li id="fn-21"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Appoints-John-Moorhead-to-Board-of-Directors/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Appoints John Moorhead to Board of Directors&rdquo;</a>, press release, Oct 30, 2026</li>
+  <li id="fn-22"><a href="https://ir.femasys.com/news/news-details/2026/Femasys-Appoints-John-Canning-as-Chief-Operating-Officer-to-Drive-Operational-Execution-and-Advance-Commercial-Growth/default.aspx" target="_blank" rel="noopener">&ldquo;Femasys Appoints John Canning as Chief Operating Officer&rdquo;</a>, press release, Apr 1, 2026, and Form 8-K of the same date</li>
+  <li id="fn-23"><a href="https://www.sec.gov/Archives/edgar/data/1339005/000114036125045950/ef20061522_ex99-1.htm" target="_blank" rel="noopener">&ldquo;Femasys Secures U.S. FDA Clearance for Next-Generation FemVue&reg; Diagnostic Device&rdquo;</a>, press release, Dec 18, 2025 (Exhibit 99.1 to Form 8-K)</li>
+  <li id="fn-24"><a href="https://femasys.com/" target="_blank" rel="noopener">femasys.com</a>, company website, as read Dec 9, 2026</li>
+  <li id="fn-25"><a href="https://www.sec.gov/Archives/edgar/data/1339005/000114036126026169/ef20076706_ex99-1.htm" target="_blank" rel="noopener">&ldquo;Femasys Regains Compliance with Nasdaq Listing Requirements&rdquo;</a>, press release, Jun 24, 2026 (Exhibit 99.1 to Form 8-K): company description of FemBloc approvals in Europe, the UK and New Zealand</li>
+</ol>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Femasys investor relations website. It is not affiliated with, endorsed by, or maintained by Femasys Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://ir.femasys.com/">ir.femasys.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the commercial adoption of the FemaSeed fertility portfolio by OB/GYN practices and the build-out of the U.S. commercial team; the timing of international FemBloc distributor orders; enrollment, results and timing of the FemBloc FINALE pivotal trial and any FDA approval; reimbursement, including the Category III CPT code; the company's history of losses and need for additional capital, including whether warrants from the August 2026 financing are exercised; dilution; continued Nasdaq listing; manufacturing and supply; and the protection of its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Femasys' Form 10-K for 2025, its Form 10-Q for the quarter ended September 30, 2026, its Forms 8-K, the May 2026 corporate presentation filed with the SEC, and company press releases through December 9, 2026, the latest available when this page was built.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
